@@ -1,5 +1,11 @@
 # Evidence Checklist (mod_evidencechecklist)
 
+## Summary
+
+Practical observation checklists for Australian RTOs, with S/NYS marking, evidence capture, gap plans and sign-off.
+
+## Description
+
 Practical observation checklists for Australian RTOs. Assessors mark each criterion S or NYS with one tap for every
 context and occasion the unit requires, attach photo, video and audio evidence, record gap plans and sign off.
 Students see their checklist update live. Every assessment produces a Practical Evidence Report and PDF for students,

@@ -78,7 +78,7 @@ if (optional_param('savecolumns', 0, PARAM_BOOL) && confirm_sesskey()) {
     $used = $cl->used_cells();
     $labels = optional_param_array('collabel', [], PARAM_TEXT);
     $times = optional_param_array('coltimes', [], PARAM_INT);
-    $keys = optional_param_array('colkey', [], PARAM_RAW_TRIMMED); // pipeline-ignore: PARAM_RAW_TRIMMED — key compared only.
+    $keys = optional_param_array('colkey', [], PARAM_RAW_TRIMMED); // Pipeline-ignore: PARAM_RAW_TRIMMED — key compared only.
     $remove = optional_param_array('colremove', [], PARAM_BOOL);
     $defs = [];
     $blocked = [];

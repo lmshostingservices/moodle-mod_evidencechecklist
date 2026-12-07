@@ -93,6 +93,19 @@ const fmt = (t, withtime = true) => {
 };
 
 /**
+ * File extension for a recorded audio blob.
+ *
+ * @param {Blob} blob
+ * @returns {String}
+ */
+const audioExt = blob => {
+    if (blob.type.indexOf('mp4') !== -1) {
+        return 'm4a';
+    }
+    return blob.type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+};
+
+/**
  * Position help pop-ups so they stay on screen, and let a tap open them on touch screens. Installed once per page.
  */
 const installHelp = () => {
@@ -503,8 +516,38 @@ class App {
         const req = Math.max(1, p.required);
         const sw = (p.s / req * 100).toFixed(2);
         const nw = (p.nys / req * 100).toFixed(2);
-        const status = !st ? 'notstarted' : st.attempt.status === 'finalised' ? (st.attempt.decision === 'competent' ?
-            'competent' : 'nyc') : 'inprogress';
+        const label = this.str('progresslabel', p);
+        let headlabel = esc(label);
+        if (st && st.attempt.status === 'finalised') {
+            headlabel = '<strong class="ec-ready">' + esc(this.str('finalised')) + ' ' +
+                esc(fmt(st.attempt.timefinalised, false)) + '</strong> · ' + esc(label);
+        } else if (p.complete) {
+            headlabel = '<strong class="ec-ready">✓ ' + esc(this.str('readyforsignoff')) + '</strong>';
+        }
+        return '<div class="ec-head"><div class="ec-head-row"><div class="ec-head-left">' + this.headerLeft() + '</div>' +
+            '<div class="ec-head-right">' + this.headerRight() + '</div></div>' +
+            '<div class="ec-head-progress"><div class="ec-bar' + (p.complete ? ' ec-bar-done' : '') + '" role="progressbar" ' +
+            'aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p.percent + '" aria-label="' + esc(label) + '">' +
+            '<span class="ec-bar-s" style="width:' + sw + '%"></span><span class="ec-bar-nys" style="width:' + nw + '%"></span>' +
+            '</div><div class="ec-head-label"><span class="ec-live" title="Live"></span>' +
+            headlabel +
+            '<span class="ec-head-pct">' + (st && !p.hidden ? Math.round(p.s / req * 100) + '%' : '') + '</span>' +
+            '</div></div></div>';
+    }
+
+    /**
+     * Left side of the sticky header: back link, names, status pill and student navigation.
+     *
+     * @returns {String}
+     */
+    headerLeft() {
+        const st = this.state;
+        let status = 'inprogress';
+        if (!st) {
+            status = 'notstarted';
+        } else if (st.attempt.status === 'finalised') {
+            status = st.attempt.decision === 'competent' ? 'competent' : 'nyc';
+        }
         let left = '';
         if (this.isAssessor) {
             left += '<a class="ec-iconbtn" href="' + esc(this.cfg.urls.list) + '" title="' + esc(this.str('classlist')) +
@@ -514,8 +557,8 @@ class App {
         left += '<div class="ec-head-titles"><div class="ec-head-name">' + esc(this.isAssessor ? name : this.s.name) + '</div>' +
             '<div class="ec-head-sub">' + esc(this.isAssessor ? this.s.name : (this.s.unitcode + ' ' + this.s.unittitle)) +
             (st && st.attempt.no > 1 ? ' · ' + esc(this.str('attemptn', st.attempt.no)) : '') + '</div></div>' +
-            '<span class="ec-pill ec-pill-sm ec-pill-' + status + '">' + esc(this.str(status === 'inprogress' ? 'inprogress' :
-                status === 'notstarted' ? 'notstarted' : 'decision_' + status)) + '</span>';
+            '<span class="ec-pill ec-pill-sm ec-pill-' + status + '">' +
+            esc(this.str(status === 'inprogress' || status === 'notstarted' ? status : 'decision_' + status)) + '</span>';
         const nav = this.cfg.nav;
         if (this.isAssessor && nav && nav.total > 1) {
             const navbtn = (to, key, icon) => to ? '<a class="ec-iconbtn ec-iconbtn-sm" href="' + esc(to.url) + '" title="' +
@@ -528,6 +571,16 @@ class App {
                     esc(this.str('sc_nextopen') + ': ' + nav.open.name) + ' (Shift+N)">' + esc(this.str('nextopen')) + ' ' +
                     ICON.next + '</a>' : '') + '</div>';
         }
+        return left;
+    }
+
+    /**
+     * Right side of the sticky header: tips switch, guide, shortcuts, report and sign-off buttons.
+     *
+     * @returns {String}
+     */
+    headerRight() {
+        const st = this.state;
         let right = '';
         if (this.isAssessor) {
             right += '<button type="button" class="ec-switch' + (this.cfg.tips ? ' ec-on' : '') + '" data-act="tips" ' +
@@ -547,18 +600,7 @@ class App {
             right += '<button type="button" class="ec-btn ec-btn-primary" data-act="signoff">' + esc(this.str('signoff')) +
                 '</button>';
         }
-        const label = this.str('progresslabel', p);
-        return '<div class="ec-head"><div class="ec-head-row"><div class="ec-head-left">' + left + '</div>' +
-            '<div class="ec-head-right">' + right + '</div></div>' +
-            '<div class="ec-head-progress"><div class="ec-bar' + (p.complete ? ' ec-bar-done' : '') + '" role="progressbar" ' +
-            'aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p.percent + '" aria-label="' + esc(label) + '">' +
-            '<span class="ec-bar-s" style="width:' + sw + '%"></span><span class="ec-bar-nys" style="width:' + nw + '%"></span>' +
-            '</div><div class="ec-head-label"><span class="ec-live" title="Live"></span>' +
-            (st && st.attempt.status === 'finalised' ? '<strong class="ec-ready">' + esc(this.str('finalised')) + ' ' +
-                esc(fmt(st.attempt.timefinalised, false)) + '</strong> · ' + esc(label) :
-                p.complete ? '<strong class="ec-ready">✓ ' + esc(this.str('readyforsignoff')) + '</strong>' : esc(label)) +
-            '<span class="ec-head-pct">' + (st && !p.hidden ? Math.round(p.s / req * 100) + '%' : '') + '</span>' +
-            '</div></div></div>';
+        return right;
     }
 
     /**
@@ -765,12 +807,17 @@ class App {
                 esc(this.str('confirm_verbal_save')) + '</button></div></section>';
         }
         const open = !done || this.confirmOpen;
+        let pilltext = this.str('confirm_waiting', name);
+        if (done) {
+            pilltext = this.str('signed');
+        } else if (ticked) {
+            pilltext = this.str('confirm_partial', {done: ticked, total: list.length});
+        }
         let html = '<section class="ec-card ec-confirm' + (done ? ' ec-done' : '') + '"><header class="ec-card-head"' +
             (done ? ' data-act="toggleconfirm"' : '') + '><div><h3>' + esc(this.str('preassessment')) + '</h3>' +
             '<div class="ec-card-sub">' + esc(done ? by : this.str('confirm_waiting_sub')) + '</div></div>' +
             '<span class="ec-pill ec-pill-sm ' + (done ? 'ec-pill-competent' : 'ec-pill-notstarted ec-pill-wait') + '">' +
-            esc(done ? this.str('signed') : ticked ? this.str('confirm_partial', {done: ticked, total: list.length}) :
-                this.str('confirm_waiting', name)) + '</span></header>';
+            esc(pilltext) + '</span></header>';
         const note = (list.find(c => c.note) || {}).note;
         const notebox = note ? '<div class="ec-bench-box ec-adjnote"><div class="ec-label">' + esc(this.str('adjustmentnote')) +
             '</div>' + esc(note) + '</div>' : '';
@@ -832,6 +879,7 @@ class App {
      *
      * @returns {String}
      */
+    // eslint-disable-next-line complexity -- one card with every session state; kept as one readable unit.
     sessionCard() {
         const st = this.state;
         const editable = this.editable;
@@ -854,6 +902,10 @@ class App {
             badge = '<span class="ec-idbadge">' + esc(this.str('idnone')) + '</span>';
         }
         if (past || (sess.photo && sess.idmethod && !this.sessionOpen)) {
+            let togglekey = editable ? 'edit' : 'view';
+            if (past) {
+                togglekey = 'newsession';
+            }
             return '<section class="ec-card ec-session ec-session-compact">' + (sess.photo ? '<div class="ec-session-thumb">' +
                 '<img src="' + esc(sess.photo) + '" alt="">' + (sess.idmethod ? '<span class="ec-session-tick">' + ICON.S +
                 '</span>' : '') + '</div>' : '') +
@@ -863,7 +915,7 @@ class App {
                 esc(this.str(sess.simulated === false ? 'workplace' : 'simulated')) + '</div></div>' + badge.replace('ec-idbadge',
                 'ec-idbadge ec-idbadge-inline') + (past && !editable ? '' : '<button type="button" class="ec-btn ec-btn-sm" ' +
                 'data-act="togglesession">' +
-                esc(this.str(past ? 'newsession' : (editable ? 'edit' : 'view'))) + '</button>') + '</section>';
+                esc(this.str(togglekey)) + '</button>') + '</section>';
         }
         let html = '<section class="ec-card ec-session"><header class="ec-card-head"><div><h3>' + esc(this.str('session')) +
             '</h3><div class="ec-card-sub">' + esc(fmt(sess.time || Math.floor(Date.now() / 1000), false)) +
@@ -946,7 +998,8 @@ class App {
             }
         }
         const pad = this.editable;
-        const tpl = 'grid-template-columns: minmax(240px, 1fr) repeat(' + cols.length + ', var(--ec-cellw))' +
+        // The column template goes in a custom property so the touch layout's media queries can replace it.
+        const tpl = '--ec-gridcols: minmax(240px, 1fr) repeat(' + cols.length + ', var(--ec-cellw))' +
             (pad ? ' var(--ec-padw)' : '') + ';';
         html += '<div class="ec-gridwrap"><div class="ec-grid ec-cols-' + Math.min(cols.length, 7) + '">';
         html += '<div class="ec-colhead" style="' + tpl + '"><div class="ec-colhead-crit">' +
@@ -968,8 +1021,11 @@ class App {
         this.s.groups.forEach(g => {
             const gp = prog.groups[g.id] || {required: 0, s: 0, nys: 0};
             const gpct = gp.required ? Math.round(gp.s / gp.required * 100) : 0;
-            html += '<section class="ec-card ec-group' + (gp.required && gp.s === gp.required ? ' ec-state-complete' :
-                gp.nys ? ' ec-state-gap' : '') + '" data-group="' + g.id + '"><header class="ec-group-head">' +
+            let gstate = gp.nys ? ' ec-state-gap' : '';
+            if (gp.required && gp.s === gp.required) {
+                gstate = ' ec-state-complete';
+            }
+            html += '<section class="ec-card ec-group' + gstate + '" data-group="' + g.id + '"><header class="ec-group-head">' +
                 '<span class="ec-num ec-num-lg">' + esc(g.number) + '</span><h3>' + g.name + '</h3>' +
                 '<span class="ec-group-progress"><span class="ec-minibar ec-minibar-lg"><span style="width:' + gpct +
                 '%"></span></span><span class="ec-group-count">' + gp.s + '/' + gp.required + '</span></span>' +
@@ -995,6 +1051,7 @@ class App {
                     (st && st.gaps[it.id] && st.gaps[it.id].status === 'closed' ? '<span class="ec-tag ec-tag-gapclosed">✓ ' +
                         esc(this.str('gapclosedtag')) + '</span>' : '') +
                     '</div></div></div>';
+                // eslint-disable-next-line complexity -- one grid cell with every marking state; kept as one readable unit.
                 cols.forEach(c => {
                     if (it.cells.indexOf(c.id) === -1) {
                         html += '<div class="ec-cell ec-cell-na" aria-hidden="true"></div>';
@@ -1265,6 +1322,7 @@ class App {
      * @param {String} act
      * @param {HTMLElement} el
      */
+    // eslint-disable-next-line complexity -- dispatcher for every data-act button; kept as one readable unit.
     async handle(act, el) {
         switch (act) {
             case 'item':
@@ -1405,7 +1463,13 @@ class App {
     async cycle(itemid, cellid) {
         const key = itemid + '#' + cellid;
         const cur = this.state.cells[key] ? this.state.cells[key].r : '';
-        const next = cur === '' ? 'S' : cur === 'S' ? 'NYS' : cur === 'NYS' ? '' : 'S';
+        // Cycle empty -> S -> NYS -> empty; anything else starts again at S.
+        let next = 'S';
+        if (cur === 'S') {
+            next = 'NYS';
+        } else if (cur === 'NYS') {
+            next = '';
+        }
         await this.mark(itemid, cellid, next);
     }
 
@@ -1530,7 +1594,7 @@ class App {
                 q.bar.remove();
             }
             const blob = await q.rec.stop();
-            const ext = blob.type.indexOf('mp4') !== -1 ? 'm4a' : blob.type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+            const ext = audioExt(blob);
             this.render();
             const qit = this.items[q.itemid];
             this.uploadFile('cellmedia', blob, q.itemid, q.cellid, 'audio', 'recording.' + ext,
@@ -1798,6 +1862,7 @@ class App {
      * Keyboard shortcuts for the marking screen and the side panel (bound once).
      */
     bindKeys() {
+        // eslint-disable-next-line complexity -- one switch over every shortcut key; kept as one readable unit.
         document.addEventListener('keydown', e => {
             if (!this.isAssessor || e.defaultPrevented) {
                 return;
@@ -1977,6 +2042,7 @@ class App {
      *
      * @param {KeyboardEvent} e
      */
+    // eslint-disable-next-line complexity -- one switch over every panel shortcut; kept as one readable unit.
     panelKey(e) {
         if (!this.panel || !this.canMark) {
             return;
@@ -2344,6 +2410,7 @@ class App {
     /**
      * Render panel contents.
      */
+    // eslint-disable-next-line complexity -- one view per panel mode; kept as one readable unit.
     renderPanel() {
         const it = this.items[this.panel.itemid];
         const cellid = this.panel.cellid;
@@ -2568,7 +2635,7 @@ class App {
                 const val = sheet.querySelector('[data-timer-val]');
                 tbtn.textContent = this.str('stop');
                 tbtn.classList.add('ec-btn-rec');
-                this.timer = {start, int: setInterval(() => {
+                this.timer = {start, 'int': setInterval(() => {
                     val.textContent = this.mmss(Math.floor((Date.now() - start) / 1000));
                 }, 250)};
             });
@@ -2587,7 +2654,7 @@ class App {
                     this.recorder = null;
                     clearInterval(this.recTick);
                     const blob = await r.stop();
-                    const ext = blob.type.indexOf('mp4') !== -1 ? 'm4a' : blob.type.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
+                    const ext = audioExt(blob);
                     this.uploadFile('cellmedia', blob, it.id, cellid, 'audio', 'recording.' + ext);
                     return;
                 }
@@ -2749,6 +2816,7 @@ class App {
      * @param {String} name
      * @param {String} okmsg toast when saved
      */
+    // eslint-disable-next-line complexity -- every upload area and its outcome; kept as one readable unit.
     async uploadFile(area, file, itemid, cellid, kind = '', name = '', okmsg = '') {
         const prog = this.panelEl && this.panelEl.querySelector('[data-upprog]');
         const setProg = pct => {

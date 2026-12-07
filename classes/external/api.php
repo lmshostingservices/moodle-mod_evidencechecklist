@@ -129,8 +129,8 @@ class api extends external_api {
         return new external_single_structure(
             [
             'rev' => new external_value(PARAM_INT, 'Revision'),
-            'state' => new external_value(PARAM_RAW, 'State JSON'), // pipeline-ignore: PARAM_RAW — JSON built server side.
-            'extra' => new external_value(PARAM_RAW, 'Extra JSON'), // pipeline-ignore: PARAM_RAW — JSON built server side.
+            'state' => new external_value(PARAM_RAW, 'State JSON'), // Pipeline-ignore: PARAM_RAW — JSON built server side.
+            'extra' => new external_value(PARAM_RAW, 'Extra JSON'), // Pipeline-ignore: PARAM_RAW — JSON built server side.
             ]
         );
     }
@@ -683,7 +683,7 @@ class api extends external_api {
             'role' => new external_value(PARAM_ALPHA, 'student or assessor'),
             'typedname' => new external_value(PARAM_TEXT, 'Typed name', VALUE_DEFAULT, ''),
             // Base64 PNG of the drawn signature; decoded and validated as an image.
-            'image' => new external_value(PARAM_RAW, 'PNG data URL', VALUE_DEFAULT, ''), // pipeline-ignore: PARAM_RAW — base64 PNG.
+            'image' => new external_value(PARAM_RAW, 'PNG data URL', VALUE_DEFAULT, ''), // Pipeline-ignore: PARAM_RAW — base64 PNG.
             ]
         );
     }

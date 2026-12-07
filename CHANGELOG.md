@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.3 - 2026-12-07
+
+### Changed
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet and
+  JavaScript). No changes to features or settings.
+- Theme-proof button and link colours no longer rely on `!important`; they keep the same look in every theme.
+- The search box icon is now a regular image file instead of an inline data URL.
+
+### Fixed
+- The "Also covers…" buttons on evidence files now use their intended bold 12.5px label. The previous style rule
+  was invalid, so browsers ignored it.
+
 ## [v1.2.2] - 2026-11-13
 
 ### Changed

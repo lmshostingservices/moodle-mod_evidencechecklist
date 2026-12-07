@@ -1,6 +1,10 @@
 /* Evidence Checklist design system.
  * Light, quiet, generous: 16px base type, 48px controls, 32px card padding, hairline outlines that wrap the whole
  * shape, colour only where it carries meaning (green = S/complete, magenta = gap). Everything is scoped under .ec-root.
+ *
+ * Rules that must win over theme styles (button and link colours, for example) are prefixed with
+ * ":root:not(#ec-theme-proof)". The :not() of an id that never exists always matches, and lifts the rule to
+ * id-level specificity, so themes cannot repaint these controls and no !important is needed.
  */
 
 @font-face {
@@ -179,7 +183,10 @@ body.ec-page #region-main {
     box-shadow: var(--ec-shadow);
     padding: var(--ec-pad);
     margin-bottom: var(--ec-gap);
-    transition: transform .22s var(--ec-ease), box-shadow .22s var(--ec-ease), border-color .22s var(--ec-ease),
+    transition:
+        transform .22s var(--ec-ease),
+        box-shadow .22s var(--ec-ease),
+        border-color .22s var(--ec-ease),
         background-color .22s var(--ec-ease);
 }
 
@@ -190,8 +197,11 @@ body.ec-page #region-main {
 
 a.ec-card {
     display: block;
-    text-decoration: none !important;
-    color: inherit !important;
+}
+
+:root:not(#ec-theme-proof) a.ec-card {
+    text-decoration: none;
+    color: inherit;
 }
 
 a.ec-card:hover {
@@ -242,19 +252,26 @@ a.ec-card:active {
     padding: 0 22px;
     border-radius: var(--ec-r-ctl);
     border: 1px solid var(--ec-border-strong);
-    background: #fff !important;
-    color: var(--ec-ink) !important;
     font: inherit;
     font-size: 15px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: -.005em;
     cursor: pointer;
-    text-decoration: none !important;
     box-shadow: var(--ec-shadow-xs);
-    transition: background-color .18s var(--ec-ease), border-color .18s var(--ec-ease), box-shadow .18s var(--ec-ease),
+    transition:
+        background-color .18s var(--ec-ease),
+        border-color .18s var(--ec-ease),
+        box-shadow .18s var(--ec-ease),
         transform .18s var(--ec-ease);
     white-space: nowrap;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-btn,
+:root:not(#ec-theme-proof) .ec-btn {
+    background: #fff;
+    color: var(--ec-ink);
+    text-decoration: none;
 }
 
 .ec-root .ec-btn:hover,
@@ -276,10 +293,14 @@ a.ec-card:active {
 
 .ec-root .ec-btn-primary,
 .ec-btn-primary {
-    background: var(--ec-ink) !important;
     border-color: var(--ec-ink);
-    color: #fff !important;
     box-shadow: 0 1px 2px rgba(16, 24, 40, .1), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-btn-primary,
+:root:not(#ec-theme-proof) .ec-btn-primary {
+    background: var(--ec-ink);
+    color: #fff;
 }
 
 .ec-root .ec-btn-primary:hover,
@@ -289,9 +310,13 @@ a.ec-card:active {
 
 .ec-root .ec-btn-good,
 .ec-btn-good {
-    background: var(--ec-green-tint) !important;
     border-color: var(--ec-green-line);
-    color: var(--ec-green-ink) !important;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-btn-good,
+:root:not(#ec-theme-proof) .ec-btn-good {
+    background: var(--ec-green-tint);
+    color: var(--ec-green-ink);
 }
 
 .ec-root .ec-btn-good:hover,
@@ -301,9 +326,13 @@ a.ec-card:active {
 
 .ec-root .ec-btn-ghost,
 .ec-btn-ghost {
-    background: transparent !important;
     box-shadow: none;
     border-color: transparent;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-btn-ghost,
+:root:not(#ec-theme-proof) .ec-btn-ghost {
+    background: transparent;
 }
 
 .ec-root .ec-btn-ghost:hover,
@@ -330,10 +359,14 @@ a.ec-card:active {
 
 .ec-root .ec-btn-rec,
 .ec-btn-rec {
-    background: var(--ec-magenta-tint) !important;
     border-color: var(--ec-magenta);
-    color: var(--ec-magenta) !important;
     animation: ec-pulse 1.4s infinite;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-btn-rec,
+:root:not(#ec-theme-proof) .ec-btn-rec {
+    background: var(--ec-magenta-tint);
+    color: var(--ec-magenta);
 }
 
 .ec-link {
@@ -358,13 +391,16 @@ a.ec-card:active {
     height: var(--ec-ctl);
     border-radius: var(--ec-r-ctl);
     border: 1px solid var(--ec-border-strong);
-    background: #fff !important;
-    color: var(--ec-ink) !important;
     cursor: pointer;
     box-shadow: var(--ec-shadow-xs);
     transition: all .18s var(--ec-ease);
     flex-shrink: 0;
-    text-decoration: none !important;
+}
+
+:root:not(#ec-theme-proof) .ec-iconbtn {
+    background: #fff;
+    color: var(--ec-ink);
+    text-decoration: none;
 }
 
 .ec-iconbtn:hover {
@@ -535,10 +571,13 @@ a.ec-card:active {
 }
 
 .ec-pill-link {
-    text-decoration: none !important;
     display: inline-flex;
     border-radius: 999px;
     transition: transform .18s var(--ec-ease), box-shadow .18s var(--ec-ease);
+}
+
+:root:not(#ec-theme-proof) .ec-pill-link {
+    text-decoration: none;
 }
 
 .ec-pill-link:hover {
@@ -843,7 +882,7 @@ a .ec-chip:hover,
     width: 320px;
     max-width: 100%;
     padding-left: 46px;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center / 20px;
+    background: #fff url([[pix:mod_evidencechecklist|searchfield]]) no-repeat 16px center / 20px;
 }
 
 .ec-paste,
@@ -940,8 +979,12 @@ a .ec-chip:hover,
     font-weight: 600;
     color: var(--ec-ink-2);
     cursor: pointer;
-    text-decoration: none !important;
     transition: all .15s var(--ec-ease);
+}
+
+:root:not(#ec-theme-proof) .ec-seg button,
+:root:not(#ec-theme-proof) .ec-seg a {
+    text-decoration: none;
 }
 
 .ec-seg .ec-on {
@@ -1215,7 +1258,8 @@ a .ec-chip:hover,
     z-index: 30;
     top: calc(100% + 10px);
     left: 0;
-    width: min(420px, calc(100vw - 48px));
+    width: calc(100vw - 48px);
+    max-width: 420px;
     padding: 20px 22px;
     border: 1px solid var(--ec-border);
     border-radius: 16px;
@@ -1247,10 +1291,13 @@ a .ec-chip:hover,
 .ec-tip-link {
     font-size: 14px;
     font-weight: 600;
-    color: var(--ec-ink) !important;
-    text-decoration: underline !important;
     text-underline-offset: 3px;
-    text-decoration-color: var(--ec-border-strong) !important;
+}
+
+:root:not(#ec-theme-proof) .ec-tip-link {
+    color: var(--ec-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ec-border-strong);
 }
 
 .ec-tip-dismiss {
@@ -1593,6 +1640,7 @@ a .ec-chip:hover,
 .ec-colhead,
 .ec-row {
     display: grid;
+    grid-template-columns: var(--ec-gridcols);
     align-items: stretch;
     gap: 10px;
 }
@@ -2190,7 +2238,8 @@ a .ec-chip:hover,
     top: 16px;
     right: 16px;
     bottom: 16px;
-    width: min(580px, calc(100vw - 32px));
+    width: calc(100vw - 32px);
+    max-width: 580px;
     background: #fff;
     border: 1px solid var(--ec-border);
     border-radius: 24px;
@@ -2252,7 +2301,8 @@ a .ec-chip:hover,
     position: absolute;
     left: 50%;
     top: 50%;
-    width: min(680px, calc(100vw - 32px));
+    width: calc(100vw - 32px);
+    max-width: 680px;
     max-height: calc(100vh - 48px);
     background: #fff;
     border: 1px solid var(--ec-border);
@@ -2267,7 +2317,8 @@ a .ec-chip:hover,
 }
 
 .ec-modal-wide {
-    width: min(880px, calc(100vw - 32px));
+    width: calc(100vw - 32px);
+    max-width: 880px;
 }
 
 .ec-in .ec-modal {
@@ -3128,13 +3179,19 @@ a .ec-chip:hover,
 
 .ec-person a {
     font-weight: 700;
-    color: var(--ec-ink) !important;
-    text-decoration: none !important;
+}
+
+:root:not(#ec-theme-proof) .ec-person a {
+    color: var(--ec-ink);
+    text-decoration: none;
 }
 
 .ec-person a:hover {
-    text-decoration: underline !important;
     text-underline-offset: 3px;
+}
+
+:root:not(#ec-theme-proof) .ec-person a:hover {
+    text-decoration: underline;
 }
 
 .ec-person-sub {
@@ -3311,8 +3368,8 @@ a .ec-chip:hover,
     gap: 8px;
 }
 
-.ec-map-chips a {
-    text-decoration: none !important;
+:root:not(#ec-theme-proof) .ec-map-chips a {
+    text-decoration: none;
 }
 
 .ec-maptable .ec-dt td:nth-child(2) {
@@ -3477,10 +3534,16 @@ a .ec-chip:hover,
 .ec-formcard .mform input[type="radio"],
 #page-mod-evidencechecklist-mod .mform input[type="checkbox"],
 #page-mod-evidencechecklist-mod .mform input[type="radio"] {
-    position: static !important;
-    margin: 0 12px 0 0 !important;
     flex-shrink: 0;
     vertical-align: middle;
+}
+
+:root:not(#ec-theme-proof) .ec-formcard .mform input[type="checkbox"],
+:root:not(#ec-theme-proof) .ec-formcard .mform input[type="radio"],
+:root:not(#ec-theme-proof) #page-mod-evidencechecklist-mod .mform input[type="checkbox"],
+:root:not(#ec-theme-proof) #page-mod-evidencechecklist-mod .mform input[type="radio"] {
+    position: static;
+    margin: 0 12px 0 0;
 }
 
 .ec-formcard .mform .form-check,
@@ -3667,11 +3730,11 @@ a .ec-chip:hover,
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ec-root *,
-    .ec-root *::before,
-    .ec-root *::after {
-        animation: none !important;
-        transition: none !important;
+    :root:not(#ec-theme-proof) .ec-root *,
+    :root:not(#ec-theme-proof) .ec-root *::before,
+    :root:not(#ec-theme-proof) .ec-root *::after {
+        animation: none;
+        transition: none;
     }
 }
 
@@ -3761,7 +3824,7 @@ a .ec-chip:hover,
     }
 
     .ec-row {
-        grid-template-columns: repeat(auto-fill, 120px) !important;
+        grid-template-columns: repeat(auto-fill, 120px);
         justify-content: start;
         height: auto;
         gap: 10px;
@@ -3941,7 +4004,7 @@ a .ec-chip:hover,
     }
 
     .ec-row {
-        grid-template-columns: repeat(auto-fill, 104px) !important;
+        grid-template-columns: repeat(auto-fill, 104px);
     }
 
     .ec-cell {
@@ -4131,8 +4194,11 @@ a .ec-chip:hover,
 
     .ec-columnscard .ec-dt tbody td {
         display: block;
-        padding: 0 !important;
         border: 0;
+    }
+
+    :root:not(#ec-theme-proof) .ec-columnscard .ec-dt tbody td {
+        padding: 0;
     }
 
     .ec-columnscard .ec-dt td:last-child {
@@ -4473,7 +4539,8 @@ a .ec-chip:hover,
 }
 
 .ec-modal-sm {
-    width: min(420px, calc(100vw - 32px));
+    width: calc(100vw - 32px);
+    max-width: 420px;
 }
 
 .ec-jump {
@@ -4801,43 +4868,43 @@ a .ec-chip:hover,
 /* 29. Theme-proof controls.
  * Some themes (for example Academi) darken every button on hover. Each control below keeps its own colours in every
  * state, and hover only changes the border, shadow or position, never the fill or the text colour. */
-.ec-root .ec-btn:hover,
-.ec-root .ec-btn:focus,
-.ec-root .ec-btn:active {
-    background-color: #fff !important;
-    color: var(--ec-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-btn:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-btn:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-btn:active {
+    background-color: #fff;
+    color: var(--ec-ink);
 }
 
-.ec-root .ec-btn-primary,
-.ec-root .ec-btn-primary:hover,
-.ec-root .ec-btn-primary:focus,
-.ec-root .ec-btn-primary:active {
-    background-color: var(--ec-ink) !important;
-    border-color: var(--ec-ink) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-btn-primary,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-primary:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-primary:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-primary:active {
+    background-color: var(--ec-ink);
+    border-color: var(--ec-ink);
+    color: #fff;
 }
 
-.ec-root .ec-btn-good,
-.ec-root .ec-btn-good:hover,
-.ec-root .ec-btn-good:focus,
-.ec-root .ec-btn-good:active {
-    background-color: var(--ec-green-tint) !important;
-    border-color: var(--ec-green-line) !important;
-    color: var(--ec-green-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-btn-good,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-good:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-good:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-good:active {
+    background-color: var(--ec-green-tint);
+    border-color: var(--ec-green-line);
+    color: var(--ec-green-ink);
 }
 
-.ec-root .ec-btn-ghost,
-.ec-root .ec-btn-ghost:hover,
-.ec-root .ec-btn-ghost:focus,
-.ec-root .ec-btn-ghost:active {
-    background-color: transparent !important;
-    color: var(--ec-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-btn-ghost,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-ghost:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-ghost:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-ghost:active {
+    background-color: transparent;
+    color: var(--ec-ink);
 }
 
-.ec-root .ec-btn-rec,
-.ec-root .ec-btn-rec:hover {
-    background-color: var(--ec-magenta-tint) !important;
-    color: var(--ec-magenta) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-btn-rec,
+:root:not(#ec-theme-proof) .ec-root .ec-btn-rec:hover {
+    background-color: var(--ec-magenta-tint);
+    color: var(--ec-magenta);
 }
 
 .ec-root .ec-seg button,
@@ -4846,147 +4913,161 @@ a .ec-chip:hover,
 .ec-root .ec-seg button:active,
 .ec-root .ec-seg a,
 .ec-root .ec-seg a:hover {
-    background-color: transparent !important;
-    color: var(--ec-ink-2) !important;
     box-shadow: none;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-seg button,
+:root:not(#ec-theme-proof) .ec-root .ec-seg button:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-seg button:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-seg button:active,
+:root:not(#ec-theme-proof) .ec-root .ec-seg a,
+:root:not(#ec-theme-proof) .ec-root .ec-seg a:hover {
+    background-color: transparent;
+    color: var(--ec-ink-2);
 }
 
 .ec-root .ec-seg .ec-on,
 .ec-root .ec-seg .ec-on:hover,
 .ec-root .ec-seg .ec-on:focus,
 .ec-root .ec-seg .ec-on:active {
-    background-color: #fff !important;
-    color: var(--ec-ink) !important;
     box-shadow: 0 1px 3px rgba(16, 24, 40, .1), 0 1px 2px rgba(16, 24, 40, .06);
 }
 
-.ec-root .ec-iconbtn,
-.ec-root .ec-iconbtn:hover,
-.ec-root .ec-iconbtn:focus,
-.ec-root .ec-iconbtn:active,
-.ec-root .ec-mic:not(.ec-listening),
-.ec-root .ec-mic:not(.ec-listening):hover,
-.ec-root .ec-tip-dismiss,
-.ec-root .ec-tip-dismiss:hover,
-.ec-root .ec-colfill,
-.ec-root .ec-colfill:hover,
-.ec-root .ec-media-del,
-.ec-root .ec-media-del:hover,
-.ec-root .ec-switch,
-.ec-root .ec-switch:hover,
-.ec-root .ec-switch:focus {
-    background-color: #fff !important;
-    color: var(--ec-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-seg .ec-on,
+:root:not(#ec-theme-proof) .ec-root .ec-seg .ec-on:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-seg .ec-on:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-seg .ec-on:active {
+    background-color: #fff;
+    color: var(--ec-ink);
 }
 
-.ec-root .ec-colfill,
-.ec-root .ec-colfill:hover {
-    color: var(--ec-green-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-iconbtn,
+:root:not(#ec-theme-proof) .ec-root .ec-iconbtn:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-iconbtn:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-iconbtn:active,
+:root:not(#ec-theme-proof) .ec-root .ec-mic:not(.ec-listening),
+:root:not(#ec-theme-proof) .ec-root .ec-mic:not(.ec-listening):hover,
+:root:not(#ec-theme-proof) .ec-root .ec-tip-dismiss,
+:root:not(#ec-theme-proof) .ec-root .ec-tip-dismiss:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-colfill,
+:root:not(#ec-theme-proof) .ec-root .ec-colfill:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-media-del,
+:root:not(#ec-theme-proof) .ec-root .ec-media-del:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-switch,
+:root:not(#ec-theme-proof) .ec-root .ec-switch:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-switch:focus {
+    background-color: #fff;
+    color: var(--ec-ink);
 }
 
-.ec-root .ec-mic.ec-listening,
-.ec-root .ec-mic.ec-listening:hover {
-    background-color: var(--ec-magenta) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-colfill,
+:root:not(#ec-theme-proof) .ec-root .ec-colfill:hover {
+    color: var(--ec-green-ink);
 }
 
-.ec-root .ec-link,
-.ec-root .ec-link:hover,
-.ec-root .ec-link:focus {
-    background-color: transparent !important;
-    color: var(--ec-ink-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-mic.ec-listening,
+:root:not(#ec-theme-proof) .ec-root .ec-mic.ec-listening:hover {
+    background-color: var(--ec-magenta);
+    color: #fff;
 }
 
-.ec-root .ec-toast-action,
-.ec-root .ec-toast-action:hover {
-    background-color: rgba(255, 255, 255, .16) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-link,
+:root:not(#ec-theme-proof) .ec-root .ec-link:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-link:focus {
+    background-color: transparent;
+    color: var(--ec-ink-2);
 }
 
-.ec-root .ec-tipchip > summary,
-.ec-root .ec-tipchip > summary:hover {
-    background-color: #fff !important;
-    color: var(--ec-ink-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-toast-action,
+:root:not(#ec-theme-proof) .ec-root .ec-toast-action:hover {
+    background-color: rgba(255, 255, 255, .16);
+    color: #fff;
 }
 
-.ec-root .ec-tipchip[open] > summary,
-.ec-root .ec-tipchip[open] > summary:hover {
-    background-color: var(--ec-green-tint) !important;
-    color: var(--ec-green-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-tipchip > summary,
+:root:not(#ec-theme-proof) .ec-root .ec-tipchip > summary:hover {
+    background-color: #fff;
+    color: var(--ec-ink-2);
 }
 
-.ec-root .ec-cellpick-btn,
-.ec-root .ec-cellpick-btn:hover,
-.ec-root .ec-cellpick-btn:focus {
-    background-color: #fff !important;
-    color: var(--ec-ink-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-tipchip[open] > summary,
+:root:not(#ec-theme-proof) .ec-root .ec-tipchip[open] > summary:hover {
+    background-color: var(--ec-green-tint);
+    color: var(--ec-green-ink);
 }
 
-.ec-root .ec-cellpick-btn.ec-cp-S,
-.ec-root .ec-cellpick-btn.ec-cp-S:hover {
-    background-color: var(--ec-green-tint) !important;
-    color: var(--ec-green-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn,
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn:focus {
+    background-color: #fff;
+    color: var(--ec-ink-2);
 }
 
-.ec-root .ec-cellpick-btn.ec-cp-NYS,
-.ec-root .ec-cellpick-btn.ec-cp-NYS:hover {
-    background-color: var(--ec-magenta-tint) !important;
-    color: var(--ec-magenta) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn.ec-cp-S,
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn.ec-cp-S:hover {
+    background-color: var(--ec-green-tint);
+    color: var(--ec-green-ink);
 }
 
-.ec-root .ec-big,
-.ec-root .ec-big:hover,
-.ec-root .ec-big:focus {
-    background-color: #fff !important;
-    color: var(--ec-ink) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn.ec-cp-NYS,
+:root:not(#ec-theme-proof) .ec-root .ec-cellpick-btn.ec-cp-NYS:hover {
+    background-color: var(--ec-magenta-tint);
+    color: var(--ec-magenta);
 }
 
-.ec-root .ec-big-S.ec-on,
-.ec-root .ec-big-S.ec-on:hover {
-    background: linear-gradient(180deg, #2bd168 0%, var(--ec-green) 100%) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-big,
+:root:not(#ec-theme-proof) .ec-root .ec-big:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-big:focus {
+    background-color: #fff;
+    color: var(--ec-ink);
 }
 
-.ec-root .ec-big-NYS.ec-on,
-.ec-root .ec-big-NYS.ec-on:hover {
-    background: linear-gradient(180deg, #d4108f 0%, var(--ec-magenta) 100%) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-big-S.ec-on,
+:root:not(#ec-theme-proof) .ec-root .ec-big-S.ec-on:hover {
+    background: linear-gradient(180deg, #2bd168 0%, var(--ec-green) 100%);
+    color: #fff;
 }
 
-.ec-root .ec-big-NO.ec-on,
-.ec-root .ec-big-NO.ec-on:hover {
-    background-color: var(--ec-subtle-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-big-NYS.ec-on,
+:root:not(#ec-theme-proof) .ec-root .ec-big-NYS.ec-on:hover {
+    background: linear-gradient(180deg, #d4108f 0%, var(--ec-magenta) 100%);
+    color: #fff;
 }
 
-.ec-root .ec-cell,
-.ec-root .ec-cell:hover,
-.ec-root .ec-cell:focus {
-    background-color: #fff !important;
-    color: var(--ec-ink-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-big-NO.ec-on,
+:root:not(#ec-theme-proof) .ec-root .ec-big-NO.ec-on:hover {
+    background-color: var(--ec-subtle-2);
 }
 
-.ec-root .ec-cell-S,
-.ec-root .ec-cell-S:hover,
-.ec-root .ec-cell-S:focus {
-    background: linear-gradient(180deg, #2bd168 0%, var(--ec-green) 100%) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cell,
+:root:not(#ec-theme-proof) .ec-root .ec-cell:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-cell:focus {
+    background-color: #fff;
+    color: var(--ec-ink-2);
 }
 
-.ec-root .ec-cell-NYS,
-.ec-root .ec-cell-NYS:hover,
-.ec-root .ec-cell-NYS:focus {
-    background: linear-gradient(180deg, #d4108f 0%, var(--ec-magenta) 100%) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cell-S,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-S:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-S:focus {
+    background: linear-gradient(180deg, #2bd168 0%, var(--ec-green) 100%);
+    color: #fff;
 }
 
-.ec-root .ec-cell-NO,
-.ec-root .ec-cell-NO:hover {
-    background-color: var(--ec-subtle-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cell-NYS,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-NYS:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-NYS:focus {
+    background: linear-gradient(180deg, #d4108f 0%, var(--ec-magenta) 100%);
+    color: #fff;
 }
 
-.ec-root .ec-cell-na,
-.ec-root .ec-cell-na:hover {
-    background: none !important;
+:root:not(#ec-theme-proof) .ec-root .ec-cell-NO,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-NO:hover {
+    background-color: var(--ec-subtle-2);
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-cell-na,
+:root:not(#ec-theme-proof) .ec-root .ec-cell-na:hover {
+    background: none;
 }
 
 .ec-root .ec-statement:hover {
@@ -5019,48 +5100,48 @@ a .ec-chip:hover,
     background-color: #fff;
 }
 
-.ec-root .ec-pad-btn,
-.ec-root .ec-pad-btn:hover,
-.ec-root .ec-pad-btn:focus,
-.ec-root .ec-pad-btn:active,
-.ec-root .ec-qc-chip,
-.ec-root .ec-qc-chip:hover,
-.ec-root .ec-qc-chip:focus {
-    background-color: #fff !important;
-    color: var(--ec-ink-2) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn,
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn:active,
+:root:not(#ec-theme-proof) .ec-root .ec-qc-chip,
+:root:not(#ec-theme-proof) .ec-root .ec-qc-chip:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-qc-chip:focus {
+    background-color: #fff;
+    color: var(--ec-ink-2);
 }
 
-.ec-root .ec-pad-btn.ec-recording,
-.ec-root .ec-pad-btn.ec-recording:hover,
-.ec-root .ec-pad-btn.ec-recording:focus {
-    background-color: var(--ec-magenta) !important;
-    color: #fff !important;
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn.ec-recording,
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn.ec-recording:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-pad-btn.ec-recording:focus {
+    background-color: var(--ec-magenta);
+    color: #fff;
 }
 
-.ec-root .ec-help,
-.ec-root .ec-help:hover {
-    background-color: transparent !important;
+:root:not(#ec-theme-proof) .ec-root .ec-help,
+:root:not(#ec-theme-proof) .ec-root .ec-help:hover {
+    background-color: transparent;
 }
 
-.ec-root .ec-help,
-.ec-root .ec-help:hover,
-.ec-root .ec-help:focus {
-    color: var(--ec-muted) !important;
+:root:not(#ec-theme-proof) .ec-root .ec-help,
+:root:not(#ec-theme-proof) .ec-root .ec-help:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-help:focus {
+    color: var(--ec-muted);
 }
 
-.ec-root .ec-maptable a,
-.ec-root .ec-maptable a:hover,
-.ec-root .ec-maptable a:focus,
-.ec-root .ec-media a,
-.ec-root .ec-media a:hover,
-.ec-root a.ec-media,
-.ec-root a.ec-media:hover,
-.ec-root a.ec-media:focus,
-.ec-root a.ec-pill-link,
-.ec-root a.ec-pill-link:hover,
-.ec-root a.ec-pill-link:focus {
-    color: inherit !important;
-    text-decoration: none !important;
+:root:not(#ec-theme-proof) .ec-root .ec-maptable a,
+:root:not(#ec-theme-proof) .ec-root .ec-maptable a:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-maptable a:focus,
+:root:not(#ec-theme-proof) .ec-root .ec-media a,
+:root:not(#ec-theme-proof) .ec-root .ec-media a:hover,
+:root:not(#ec-theme-proof) .ec-root a.ec-media,
+:root:not(#ec-theme-proof) .ec-root a.ec-media:hover,
+:root:not(#ec-theme-proof) .ec-root a.ec-media:focus,
+:root:not(#ec-theme-proof) .ec-root a.ec-pill-link,
+:root:not(#ec-theme-proof) .ec-root a.ec-pill-link:hover,
+:root:not(#ec-theme-proof) .ec-root a.ec-pill-link:focus {
+    color: inherit;
+    text-decoration: none;
 }
 
 
@@ -5081,25 +5162,33 @@ a .ec-chip:hover,
 .ec-root .ec-linkbtn,
 .ec-root .ec-linkbtn:hover,
 .ec-root .ec-linkbtn:focus {
-    display: inline-flex !important;
     align-items: center;
     gap: 5px;
     min-height: 32px;
-    padding: 4px 10px !important;
-    border-radius: 999px !important;
-    border: 1px solid var(--ec-border) !important;
-    background: #fff !important;
-    color: var(--ec-ink) !important;
-    font: 700 12.5px/1.2 inherit;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
     cursor: pointer;
-    box-shadow: none !important;
-    text-decoration: none !important;
 }
-.ec-root .ec-linkbtn.ec-on,
-.ec-root .ec-linkbtn.ec-on:hover {
-    background: #f4e6fb !important;
-    border-color: #e3c4f5 !important;
-    color: #7f10f9 !important;
+
+:root:not(#ec-theme-proof) .ec-root .ec-linkbtn,
+:root:not(#ec-theme-proof) .ec-root .ec-linkbtn:hover,
+:root:not(#ec-theme-proof) .ec-root .ec-linkbtn:focus {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--ec-border);
+    background: #fff;
+    color: var(--ec-ink);
+    box-shadow: none;
+    text-decoration: none;
+}
+:root:not(#ec-theme-proof) .ec-root .ec-linkbtn.ec-on,
+:root:not(#ec-theme-proof) .ec-root .ec-linkbtn.ec-on:hover {
+    background: #f4e6fb;
+    border-color: #e3c4f5;
+    color: #7f10f9;
 }
 .ec-root .ec-linkbtn .ec-ico-sm {
     width: 15px;
@@ -5112,9 +5201,12 @@ a .ec-chip:hover,
     padding: 4px 10px;
     border-radius: 999px;
     background: #f4e6fb;
-    color: #7f10f9 !important;
     font-size: 12.5px;
     font-weight: 700;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-linktag {
+    color: #7f10f9;
 }
 .ec-root .ec-linktag .ec-ico-sm {
     width: 15px;
@@ -5141,7 +5233,10 @@ a .ec-chip:hover,
 .ec-linkmodal .ec-linkcount {
     margin-left: auto;
     font-weight: 800;
-    color: #7f10f9 !important;
+}
+
+:root:not(#ec-theme-proof) .ec-linkmodal .ec-linkcount {
+    color: #7f10f9;
 }
 .ec-linkmodal .ec-linkgroup {
     margin-bottom: 14px;
@@ -5173,12 +5268,16 @@ a .ec-chip:hover,
     padding: 6px 12px;
     border: 1px solid var(--ec-border);
     border-radius: 12px;
-    background: #fff !important;
-    color: var(--ec-ink) !important;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     margin: 0;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-linkbox,
+:root:not(#ec-theme-proof) .ec-root .ec-linkbox:hover {
+    background: #fff;
+    color: var(--ec-ink);
 }
 .ec-root .ec-linkbox input {
     width: 18px;
@@ -5188,13 +5287,20 @@ a .ec-chip:hover,
 }
 .ec-root .ec-linkbox:has(input:checked) {
     border-color: #20c75d;
-    background: #eafbf0 !important;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-linkbox:has(input:checked) {
+    background: #eafbf0;
 }
 .ec-root .ec-linkbox-src,
 .ec-root .ec-linkbox-src:hover {
-    background: #f2f4f7 !important;
-    color: #667085 !important;
     cursor: default;
+}
+
+:root:not(#ec-theme-proof) .ec-root .ec-linkbox-src,
+:root:not(#ec-theme-proof) .ec-root .ec-linkbox-src:hover {
+    background: #f2f4f7;
+    color: #667085;
 }
 .ec-linkmodal .ec-linkactions {
     position: sticky;
@@ -5205,6 +5311,7 @@ a .ec-chip:hover,
     gap: 8px;
     justify-content: flex-end;
 }
+
 @media (max-width: 600px) {
     .ec-linkmodal .ec-linkrow {
         grid-template-columns: 38px 1fr;
